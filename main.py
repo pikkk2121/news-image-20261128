@@ -14,7 +14,7 @@ import zlib
 
 W = 1024
 H = 1024
-MARGIN = 44
+MARGIN = 40
 
 PAPER = (250, 246, 236)
 INK = (24, 24, 24)
@@ -172,100 +172,112 @@ def _lines_draw(lines, x, y, s, leading, color=INK):
 
 
 # ---- the nine stories ----
+# Bodies are trimmed so every grid body fits three lines at scale 3
+# (25 chars a line in a 458px column) and the lead body three lines.
 LEAD = (
     'UKRAINE  -  THE WAR IN EUROPE',
     'Record drone night over Russia and Ukraine',
-    'Russia said its air defences shot down 1,246 Ukrainian drones overnight - '
-    'one of the highest counts of the war - with more than 460 aimed at the Moscow '
-    'region. Ukraine said Russia launched 162 drones and that its strikes killed at '
-    'least 10 civilians. Kyiv has proposed a Black Sea ceasefire to let grain '
-    'exports flow; Moscow has yet to reply.',
+    'Russia said it downed 1,246 drones, 460 aimed at Moscow. Ukraine said '
+    '162 launched, 10 civilians killed. Kyiv proposed a Black Sea ceasefire.',
 )
 
 GRID = [
     ('SAUDI ARABIA  -  MIDDLE EAST',
      'Missile aimed at Riyadh shot down',
-     'Saudi defences downed a Houthi cruise missile aimed at Riyadh, as the '
-     'Houthis claimed energy strikes.'),
+     'Saudi defences downed a Houthi cruise missile aimed at Riyadh.'),
     ('UNITED STATES',
      'Trump doubles down after midterm rebuke',
-     'He unveiled new tariffs on China, Japan, South Korea and the EU, as '
-     'inflation hit 3.8%.'),
+     'New tariffs on China, Japan, Korea, EU; inflation hit 3.8%.'),
     ('MARKETS  -  ECONOMY',
-     'Stocks rally in best week in a year',
-     'The S&P 500 rose 1.6% and the Nasdaq 2.3%; Seoul jumped 4.3%, Shanghai '
-     '3.7% and Tokyo 2.1%.'),
+     'Stocks rally in best week since April 2025',
+     'S&P 500 rose 1.6%, Nasdaq 2.3%; Seoul jumped 4.3%.'),
     ('TAIWAN',
      'Taiwan votes yes to nuclear power again',
-     'Voters backed bringing back nuclear power, 7.4m to 4.6m. China sent '
-     '33 warplanes and 8 warships.'),
+     'Nuclear power backed 7.4m to 4.6m; China sent 33 warplanes, 8 ships.'),
     ('AFGHANISTAN',
      'Blast beside a school kills 7 pupils',
-     'A blast at a mining depot beside a school in Asadabad, Kunar, killed seven '
-     'students and injured up to 99.'),
+     'A mining depot blast beside a school killed seven, injured up to 99.'),
     ('AUSTRALIA',
      'Coalition ends 12 years of Labor in Victoria',
-     'Jess Wilson, 36, becomes the first elected female premier; Ben Carroll lost '
-     'his seat after 123 days.'),
+     'Wilson, 36, first elected female premier; Carroll lost seat after 123 days'),
     ('KENYA',
      'Cult leader guilty over 123 starvation deaths',
-     'Mackenzie was convicted over 123 starvation deaths; he is serving 200 '
-     'years for 191 murders.'),
-    ('CLIMATE  -  HEALTH',
-     'El Nino raises death risk for mothers',
-     'El Nino puts mothers at risk, midwives warned; 15m babies are due in '
-     'high-risk nations.'),
+     'Mackenzie guilty of 123 deaths; serving 200 years for 191 murders.'),
+    ('FALKLANDS  -  SOUTH AMERICA',
+     "Tribunal rejects Argentina's oil bid",
+     "Tribunal ruled 18-3; Sea Lion's 1.7bn barrels can be drilled."),
 ]
 
 FOOTER = ('9 STORIES FROM SATURDAY 28 NOVEMBER 2026  -  '
-          'REUTERS, AP, SPA, AAP, CEC, ICM')
+          'REUTERS, AP, SPA, AAP, CEC, UN')
+
+
+def _story_h(kick, head, body, col_w):
+    """Height of one grid story at the page scales: kicker 2, headline 3,
+    body 3. Returned so the row height is the taller of its two stories."""
+    h = 14 + 4                       # kicker (7 rows x scale 2) + gap
+    h += len(_wrap(head, 3, col_w)) * 26 + 4   # headline, leading 26
+    h += len(_wrap(body, 3, col_w)) * 28       # body, leading 28
+    return h
 
 
 def draw_page():
-    y = 24
+    y = 18
     # Masthead
-    _center('THE WORLD', y, 13, INK)
-    y += 91 + 9
+    _center('THE WORLD', y, 9, INK)
+    y += 63 + 6
     _center('Saturday, 28 November 2026', y, 3, ACCENT)
-    y += 21 + 9
+    y += 21 + 6
     _hline(MARGIN, W - MARGIN, y, INK, 3)
     _hline(MARGIN, W - MARGIN, y + 7, INK, 1)
-    y += 20
+    y += 14
 
     # Lead story, full width
     _text(LEAD[0], MARGIN, y, 2, ACCENT)
-    y += 14 + 6
-    lead_head = _wrap(LEAD[1], 5, W - 2 * MARGIN)
-    y = _lines_draw(lead_head, MARGIN, y, 5, 43)
-    y += 8
-    lead_body = _wrap(LEAD[2], 2, W - 2 * MARGIN)
-    y = _lines_draw(lead_body, MARGIN, y, 2, 20)
-    y += 12
+    y += 14 + 4
+    lead_head = _wrap(LEAD[1], 4, W - 2 * MARGIN)
+    y = _lines_draw(lead_head, MARGIN, y, 4, 35)
+    y += 5
+    lead_body = _wrap(LEAD[2], 3, W - 2 * MARGIN)
+    y = _lines_draw(lead_body, MARGIN, y, 3, 28)
+    y += 6
     _hline(MARGIN, W - MARGIN, y, RULE, 2)
-    y += 14
+    y += 10
     grid_y = y
 
-    # Grid: 2 columns x 4 rows of stories
-    col_w = (W - 2 * MARGIN - 32) // 2
-    row_h = (992 - 14 - grid_y) // 4
-    for i, (kick, head, body) in enumerate(GRID):
-        cx = MARGIN + (i % 2) * (col_w + 32)
-        cy = grid_y + (i // 2) * row_h
-        _text(kick, cx, cy, 2, ACCENT)
-        cy += 14 + 4
-        hl = _wrap(head, 3, col_w)
-        cy = _lines_draw(hl, cx, cy, 3, 26)
-        cy += 4
-        bl = _wrap(body, 2, col_w)
-        _lines_draw(bl, cx, cy, 2, 20)
-    # grid rules
-    mid_x = MARGIN + col_w + 16
-    _rect(mid_x, grid_y, 1, 4 * row_h - 8, RULE)
-    for r in range(1, 4):
-        _hline(MARGIN, W - MARGIN, grid_y + r * row_h, RULE, 1)
+    # Grid: 2 columns x 4 rows. Each row's height is the taller of its two
+    # stories; a fixed gap sits between rows and the divider is drawn in
+    # the middle of that gap, so it can never touch a kicker.
+    col_w = (W - 2 * MARGIN - 28) // 2
+    gap = 12
+    rows = []
+    for r in range(4):
+        a = GRID[2 * r]
+        b = GRID[2 * r + 1]
+        rows.append(max(_story_h(*a, col_w), _story_h(*b, col_w)))
+    row_y = grid_y
+    for r in range(4):
+        if r:
+            # divider in the middle of the gap above this row
+            _hline(MARGIN, W - MARGIN, row_y - gap // 2, RULE, 1)
+        for i in (0, 1):
+            kick, head, body = GRID[2 * r + i]
+            cx = MARGIN + i * (col_w + 28)
+            cy = row_y
+            _text(kick, cx, cy, 2, ACCENT)
+            cy += 14 + 4
+            hl = _wrap(head, 3, col_w)
+            cy = _lines_draw(hl, cx, cy, 3, 26)
+            cy += 4
+            bl = _wrap(body, 3, col_w)
+            _lines_draw(bl, cx, cy, 3, 28)
+        row_y += rows[r] + gap
+    # vertical rule between the columns, spanning the grid only
+    mid_x = MARGIN + col_w + 14
+    _rect(mid_x, grid_y, 1, row_y - gap - grid_y, RULE)
 
     # Footer
-    fy = grid_y + 4 * row_h + 4
+    fy = row_y - gap + 4
     _hline(MARGIN, W - MARGIN, fy, INK, 2)
     _center(FOOTER, fy + 10, 2, MUTED)
     return fy + 10 + 14

@@ -46,7 +46,7 @@ happened, or were first reported, on Saturday 28 November 2026.
   China, Japan, South Korea and the EU (up to 40% on Chinese goods, per
   NPR). The Fed's PCE inflation gauge rose **3.8%** over 12 months.
 
-## 4. Markets — Stocks rally in best week in a year
+## 4. Markets — Stocks rally in best week since April 2025
 
 - AP, "Global shares mostly rise ahead of Wall Street's reopening after
   Thanksgiving", 28 Nov 2026 — https://ktbb.com/post/?p=1564896
@@ -106,12 +106,21 @@ happened, or were first reported, on Saturday 28 November 2026.
   He is already serving **200 years** — sentenced 6–7 Nov — for
   murdering **191 people** (190 children and one adult).
 
-## 9. Climate / Health — El Nino raises death risk for mothers
+## 9. Falklands / South America — Tribunal rejects Argentina's oil bid
 
-- International Confederation of Midwives, "El Niño will increase risk
-  of death in childbirth for millions, say midwives", 28 Nov 2026 —
-  https://dailyfoxnews.com/news/57868/el-nino-will-increase-risk-of-death-in-childbirth-for-millions-say-midwives
-- Figures: El Niño (floods, cyclones, extreme heat) will raise the risk
-  of death in childbirth for millions. About **15 million babies** are
-  due in November and December in high-risk countries. About 260,000
-  women die in pregnancy and childbirth every year.
+- UN News, "Tribunal rejects Argentina's bid to halt oil drilling off
+  Falkland Islands (Malvinas)", 28 Nov 2026 —
+  https://news.un.org/en/story/2026/11/1168895
+- CNN, "Argentina loses bid to halt UK-backed oil exploration near
+  contested Falkland Islands", 28 Nov 2026 —
+  https://www.cnn.com/2026/11/28/americas/argentina-falklands-uk-oil-drilling-rejected-intl
+- Reuters, "Argentina's bid to stop UK oil activity near Falklands
+  rejected by international court", 28 Nov 2026 —
+  https://985theriver.com/2026/11/28/international-court-rejects-argentinas-request-to-stop-uk-oil-activity-near-falklands/
+- Figures: the International Tribunal for the Law of the Sea (ITLOS) in
+  Hamburg ruled **18-3** on Saturday 28 Nov that it could not halt the
+  **Sea Lion** oil project north of the Falkland Islands, because the
+  case turns on the sovereignty dispute. The field holds an estimated
+  **1.7 billion barrels** of oil; drilling is set to begin March 2027,
+  extraction a year later. President Milei said the decision "is not the
+  final word".
